@@ -2349,7 +2349,7 @@ window.CPP_BLOCKS={"DS|Code a singly linked list in C from scratch": [["C++ vers
 (function(){
 "use strict";
 var URL_GET="https://textdb.online/studyplan-ae006f50c587589ed86bd189",URL_SET="https://textdb.online/update",DBKEY="studyplan-ae006f50c587589ed86bd189";
-var PFX="midterm4-plan-v1",KEYS=[PFX,PFX+":dismissed-quizzes"],UKEY=PFX+":sync-updatedAt",LANGKEY=PFX+":lang";
+var PFX="midterm4-plan-v1",FKEY=PFX+":finals-2026-v2-heavy",KEYS=[PFX,PFX+":dismissed-quizzes",FKEY],UKEY=PFX+":sync-updatedAt",LANGKEY=PFX+":lang";
 var MKEY=PFX+":sync-msg",RKEY=PFX+":sync-reloaded";
 var LS=null;try{LS=window.localStorage}catch(e){}
 var P=Storage.prototype,oSet=P.setItem,oRem=P.removeItem,quiet=false;
@@ -2367,10 +2367,21 @@ var T={en:{b:"Sync",t:"Sync ticks and dismissed quizzes across your devices",ing
  fa:{b:"همگام‌سازی",t:"همگام‌سازی تیک‌ها و کوییزهای حذف‌شده بین دستگاه‌ها",ing:"در حال همگام‌سازی…",ok:"همگام شد ✓",got:"از دستگاه دیگر به‌روز شد ✓",err:"همگام‌سازی ناموفق بود (آفلاین؟)",auto:"همگام‌سازی خودکار ✓"}};
 function tr(){return fa()?T.fa:T.en}
 function getRemote(){return fetch(URL_GET+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(s){var o=null;try{o=JSON.parse(s)}catch(e){}return o&&typeof o==="object"?o:{updatedAt:0,data:{}}})}
-function putRemote(){var data={};KEYS.forEach(function(k){data[k]=g(k)});var t=localT()||Date.now();
+/* Finals/tracker ticks (FKEY) are merged, never overwritten: a tick done on any device stays done. Format: {id:1}. Local ticks are never deleted because the remote is older or lacks the key (consequence: un-ticking on one device is undone by the union on the next sync). */
+var lastAdded=false;
+function parseT(v){try{var o=JSON.parse(v||"{}");return(o&&typeof o==="object"&&!Array.isArray(o))?o:{}}catch(e){return{}}}
+function mergeF(remoteVal){var L=parseT(g(FKEY)),R=parseT(remoteVal),M={},k,added=false,extra=false;
+ for(k in R){if(R[k]){M[k]=R[k];if(!L[k])added=true}}
+ for(k in L){if(L[k]){M[k]=L[k];if(!R[k])extra=true}}
+ if(added){var q=quiet;quiet=true;try{oSet.call(LS,FKEY,JSON.stringify(M))}finally{quiet=q}}
+ return{added:added,extra:extra}}
+function putRemote(){return getRemote().then(function(o){var m=mergeF(o&&o.data?o.data[FKEY]:null);if(m.added)lastAdded=true;return putRaw()})}
+function putRaw(){var data={};KEYS.forEach(function(k){data[k]=g(k)});var t=localT()||Date.now();
  var body=new URLSearchParams();body.set("key",DBKEY);body.set("value",JSON.stringify({updatedAt:t,data:data}));
  return fetch(URL_SET,{method:"POST",body:body}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(!j||j.status!==1)throw new Error("store");if(!localT())oSet.call(LS,UKEY,String(t));return t})}
-function adopt(o){quiet=true;try{KEYS.forEach(function(k){var v=o.data?o.data[k]:null;if(v==null)LS.removeItem(k);else LS.setItem(k,v)});oSet.call(LS,UKEY,String(o.updatedAt))}finally{quiet=false}}
+function adopt(o){var extra=false;quiet=true;try{KEYS.forEach(function(k){var v=o.data?o.data[k]:null;if(k===FKEY){if(mergeF(v).extra)extra=true;return}if(v==null)LS.removeItem(k);else LS.setItem(k,v)});
+ oSet.call(LS,UKEY,String(extra?Math.max(Date.now(),(+o.updatedAt||0)+1):o.updatedAt))}finally{quiet=false}
+ if(extra){pending=true;if(armed)schedulePush()}}
 var btn,st;
 function show(m){if(st)st.textContent=m}
 function showAuto(){if(justGot&&st&&st.textContent===tr().got){setTimeout(function(){justGot=false;if(st&&st.textContent===tr().got)show(tr().auto)},2500);return}justGot=false;show(tr().auto)}
@@ -2379,7 +2390,7 @@ function canReload(){try{if(sessionStorage.getItem(RKEY)==="1"){sessionStorage.r
 function doReload(){try{sessionStorage.setItem(RKEY,"1");sessionStorage.setItem(MKEY,"1")}catch(e){}location.reload()}
 function clearGuard(){try{sessionStorage.removeItem(RKEY)}catch(e){}}
 function arm(){armed=true;if(pending&&!pushTimer)schedulePush()}
-function pushed(){return putRemote().then(function(t){if(localT()<=t)pending=false;else schedulePush()})}
+function pushed(){return putRemote().then(function(t){if(localT()<=t)pending=false;else schedulePush();if(lastAdded){lastAdded=false;if(canReload())doReload()}})}
 function schedulePush(){if(pushTimer)clearTimeout(pushTimer);pushTimer=setTimeout(function(){pushTimer=null;autoPush()},DEBOUNCE)}
 function flushPush(){if(pushTimer){clearTimeout(pushTimer);pushTimer=null}return pushed().then(function(){showAuto()})}
 function autoPush(){if(!LS)return Promise.resolve();return enqueue(function(){return flushPush()}).catch(function(){show(tr().err)})}
