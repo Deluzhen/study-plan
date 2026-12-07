@@ -499,6 +499,8 @@ details.cppv pre{white-space:pre;overflow-x:auto;text-align:left}
 .need-line{margin:14px 0 6px;font-size:1.45rem;font-weight:700;color:var(--hi);line-height:1.45}
 .need-line .ex-ltr{font-size:1.05em}
 .gcourse .need-est{margin:0;font-size:.8rem;color:var(--muted)}
+.gcourse .agno-official{margin:6px 0 0;font-size:.8rem;color:var(--muted);font-weight:650}
+.gcourse .agno-official .ex-ltr{color:var(--hi)}
 .gtiles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 8px}
 .gtile{flex:1 1 120px;min-width:108px;max-width:200px;padding:12px 14px;border-radius:var(--r-md);text-align:center;background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}
 .gtile .gk{color:var(--muted);font-size:.72rem;font-weight:650;letter-spacing:.03em;margin:0 0 4px}
@@ -886,7 +888,8 @@ html[lang=fa] #view-finals .fin-carry .fin-topic{box-shadow:inset -3px 0 0 var(-
 <div class="gtile"><div class="gk">Semester GPA</div><div class="gv"><span class="ex-ltr" dir="ltr">1.00–2.70</span></div></div>
 <div class="gtile"><div class="gk">Overall GPA</div><div class="gv"><span class="ex-ltr" dir="ltr">1.47–1.73</span></div></div>
 </div>
-<p class="need-est"><span class="ex-ltr" dir="ltr">MATH 2260: D–B-</span> · <span class="ex-ltr" dir="ltr">EEE 2274: midterm 10, D–B- (best 77.5)</span> · <span class="ex-ltr" dir="ltr">COMP 2233: Quiz 2 = 80, Quiz 3 missed (0), letter still open (best still A)</span> · <span class="ex-ltr" dir="ltr">UFND 2020: quizzes 100, 100, 90, 100, 100, 100, 90 (avg 97.14)</span> · <span class="ex-ltr" dir="ltr">UFND 2420: all modules 100</span> · previous GPA <span class="ex-ltr" dir="ltr">1.55</span> (<span class="ex-ltr" dir="ltr">67 ECTS</span>, OBS 4 Nov 2026)</p>
+<p class="need-est"><span class="ex-ltr" dir="ltr">MATH 2260: D–B-</span> · <span class="ex-ltr" dir="ltr">EEE 2274: midterm 10, D–B- (best 77.5)</span> · <span class="ex-ltr" dir="ltr">COMP 2233: Quiz 2 = 80, Quiz 3 missed (0), letter still open (best still A)</span> · <span class="ex-ltr" dir="ltr">UFND 2020: quizzes 100, 100, 90, 100, 100, 100, 90 (avg 97.14)</span> · <span class="ex-ltr" dir="ltr">UFND 2420: all modules 100</span></p>
+<p class="agno-official"><span class="ex-ltr" dir="ltr">AGNO 1.55 (OBS, Dec 7)</span> · <span class="ex-ltr" dir="ltr">67 ECTS</span></p>
 </article>
 <div id="semcalc-en"></div>
 <details class="glass gbox"><summary>Details</summary>
@@ -1220,7 +1223,8 @@ window.__clockTodayIso = function(){
 <div class="gtile"><div class="gk">معدل ترم</div><div class="gv"><span class="ex-ltr" dir="ltr">1.00–2.70</span></div></div>
 <div class="gtile"><div class="gk">معدل کل</div><div class="gv"><span class="ex-ltr" dir="ltr">1.47–1.73</span></div></div>
 </div>
-<p class="need-est"><span class="ex-ltr" dir="ltr">MATH 2260: D–B-</span> · <span class="ex-ltr" dir="ltr">EEE 2274</span>: میان‌ترم 10، D–B- (بهترین 77.5) · <span class="ex-ltr" dir="ltr">COMP 2233</span>: کوییز 2 = 80، کوییز 3 از دست رفته (0)، حرف هنوز باز است (بهترین هنوز A) · <span class="ex-ltr" dir="ltr">UFND 2020</span>: کوییزها 100، 100، 90، 100، 100، 100، 90 (میانگین 97.14) · <span class="ex-ltr" dir="ltr">UFND 2420</span>: همه ماژول‌ها 100 · معدل قبلی <span class="ex-ltr" dir="ltr">1.55 (67 AKTS, OBS, 4 Nov 2026)</span></p>
+<p class="need-est"><span class="ex-ltr" dir="ltr">MATH 2260: D–B-</span> · <span class="ex-ltr" dir="ltr">EEE 2274</span>: میان‌ترم 10، D–B- (بهترین 77.5) · <span class="ex-ltr" dir="ltr">COMP 2233</span>: کوییز 2 = 80، کوییز 3 از دست رفته (0)، حرف هنوز باز است (بهترین هنوز A) · <span class="ex-ltr" dir="ltr">UFND 2020</span>: کوییزها 100، 100، 90، 100، 100، 100، 90 (میانگین 97.14) · <span class="ex-ltr" dir="ltr">UFND 2420</span>: همه ماژول‌ها 100</p>
+<p class="agno-official"><span class="ex-ltr" dir="ltr">AGNO 1.55 (OBS، 7 دسامبر)</span> · <span class="ex-ltr" dir="ltr">67 AKTS</span></p>
 </article>
 <div id="semcalc-fa"></div>
 <details class="glass gbox"><summary>جزئیات</summary>
@@ -3639,14 +3643,19 @@ function fillResult(box,L,st){
   box.innerHTML="";
   m.rows.forEach(function(row){var p=document.createElement("p");p.className="semline";p.textContent=lineText(L,row);box.appendChild(p)});
   var pair=document.createElement("div");pair.className="sempair";
-  function addField(label,key,fallback){
+  function isOldCgpaEstimate(v){var s=String(v==null?"":v).trim();return s===""||s==="1.55"}
+  function addField(label,key,fallback,hint){
    var lab=document.createElement("label");lab.textContent=label;
    var inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="0.01";inp.setAttribute("dir","ltr");inp.style.width="92px";
-   var cur=st[key];inp.value=cur==null||String(cur).trim()===""?String(fallback):String(cur);
+   var cur=st[key];
+   if(key==="cgpa"&&isOldCgpaEstimate(cur))cur=fallback;
+   inp.value=cur==null||String(cur).trim()===""?String(fallback):String(cur);
    inp.addEventListener("input",function(){var o=load();o[key]=inp.value;save(o);paint(false)});
-   lab.appendChild(inp);pair.appendChild(lab);
+   lab.appendChild(inp);
+   if(hint){var sm=document.createElement("small");sm.className="semnote";sm.textContent=hint;lab.appendChild(sm)}
+   pair.appendChild(lab);
   }
-  addField(L==="fa"?"معدل فعلی":"Current GPA","cgpa","1.55");
+  addField(L==="fa"?"معدل فعلی":"Current GPA","cgpa","1.55",L==="fa"?"AGNO 1.55 (OBS، 7 دسامبر)":"AGNO 1.55 (OBS, Dec 7)");
   addField(L==="fa"?"واحد گذرانده":"Completed credits","credits","67");
   box.appendChild(pair);
   var big=document.createElement("div");big.className="big sem-gpa";box.appendChild(big);
