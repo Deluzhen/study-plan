@@ -4336,6 +4336,40 @@ html[lang=fa] #cal-root .cal-pinl{letter-spacing:0}
  #cal-root .cal-wd{font-size:.64rem;letter-spacing:0}
  #cal-root .cal-btn{height:38px;min-width:40px;padding:0 11px}
 }
+
+/* Calendar colours v2 (14 Dec 2026): 2 groups only - university calendar = blue, courses = muted */
+#cal-root .cal-g-uni{--cc:#4da3ff}
+#cal-root .cal-g-crs{--cc:#b3a9c9}
+#cal-root .cal-du{background:#4da3ff}
+#cal-root .cal-dc{background:#a99fc0;opacity:.8}
+#cal-root .cal-g-crs .cal-evt{color:#d6cfe6;font-weight:600}
+#cal-root .cal-g-uni .cal-evt{color:#fff}
+#cal-root .cal-g-uni{background:rgba(77,163,255,.07);border-color:rgba(77,163,255,.18)}
+#cal-root .cal-g-crs{background:rgba(255,255,255,.025)}
+#cal-root .cal-pin{background:linear-gradient(90deg,rgba(77,163,255,.2),rgba(77,163,255,.07));border-color:rgba(77,163,255,.45)}
+#cal-root .cal-pinl{color:#8cc4ff}
+#cal-root .cal-note{color:#cfe4ff}
+#cal-root .cal-g-crs .cal-note{color:#cfc6df}
+#cal-root .cal-cell.cal-band{background:rgba(77,163,255,.17);border-color:rgba(77,163,255,.22)}
+#cal-root .cal-cell.cal-band.cal-sel{background:rgba(77,163,255,.26)}
+#cal-root .cal-grid{gap:4px 0;column-gap:0}
+#cal-root .cal-cell{border-radius:8px;margin:0 2px}
+#cal-root .cal-cell.cal-band{border-radius:0;margin:0;border-inline-width:0;border-top:3px solid #4da3ff}
+#cal-root .cal-cell.cal-band.cal-bl{border-start-start-radius:8px;border-end-start-radius:8px;border-inline-start-width:1px}
+#cal-root .cal-cell.cal-band.cal-br{border-start-end-radius:8px;border-end-end-radius:8px;border-inline-end-width:1px}
+#cal-root .cal-cell.cal-band:not(.cal-bl){padding-inline-start:7px}
+@media (min-width:641px){#cal-root .cal-dots{display:flex;min-height:8px}#cal-root .cal-dots .cal-du{display:none}}
+#cal-root .cal-chips{display:flex;flex-direction:row;flex-wrap:wrap;gap:3px;align-items:center}
+#cal-root .cal-chip.cal-du{background:rgba(77,163,255,.28);color:#cfe6ff;font-weight:800}
+#cal-root .cal-morebtn{display:block;margin:10px auto 0;font:inherit;font-size:.85rem;font-weight:700;color:#cfe6ff;background:rgba(77,163,255,.12);border:1px solid rgba(77,163,255,.4);border-radius:999px;padding:6px 18px;cursor:pointer}
+@media (max-width:640px){
+ #cal-root .cal-grid{gap:3px 0}
+ #cal-root .cal-cell{margin:0 1.5px}
+ #cal-root .cal-chips{display:none}
+ #cal-root .cal-dots{display:flex;justify-content:center;gap:3px;min-height:7px}
+ #cal-root .cal-d{width:7px;height:7px}
+ #cal-root .cal-du{width:8px;height:8px}
+}
 </style>
 <script id="cal-tab-script">
 /* Calendar tab (14 Dec 2026). Read-only: official Yaşar 2026-2027 academic calendar + the site's own exam / deadline list (window.__topbar.events). No storage writes, no network. */
@@ -4434,6 +4468,7 @@ function personal(){
  return out;
 }
 function all(){return OFFICIAL.concat(personal()).map(function(e){e.a=dnum(e.s);e.b=dnum(e.e||e.s);return e}).sort(function(x,y){return x.a-y.a||((y.mine?1:0)-(x.mine?1:0))||(x.time||"").localeCompare(y.time||"")})}
+function grp(e){return e.mine?"crs":"uni"}
 function onDay(E,s){var n=dnum(s);return E.filter(function(e){return e.a<=n&&n<=e.b})}
 function daysLeft(n){var t=dnum(todayIso());return n-t}
 function dl(n){if(n===0) return T("today","امروز");if(n===1) return T("tomorrow","فردا");return FA()?(n+" روز دیگر"):("in "+n+" days")}
@@ -4441,7 +4476,7 @@ function ltr(s){return '<bdi dir="ltr">'+esc(s)+'</bdi>'}
 var st={y:0,m:0,sel:null};
 function init(){var t=todayIso().split("-");st.y=+t[0];st.m=+t[1];st.sel=todayIso()}
 function evRow(e){
- var c=CAT[e.c],h='<li class="cal-ev cal-'+e.c+(e.done?' cal-done':'')+'"><span class="cal-dot"></span><div class="cal-evb"><div class="cal-evt">'+esc(T(e.en,e.fa))+'</div><div class="cal-evm">';
+ var c=CAT[e.c],h='<li class="cal-ev cal-g-'+grp(e)+' cal-'+e.c+(e.done?' cal-done':'')+'"><span class="cal-dot"></span><div class="cal-evb"><div class="cal-evt">'+esc(T(e.en,e.fa))+'</div><div class="cal-evm">';
  var m=['<span class="cal-tag">'+esc(T(c[0],c[1]))+'</span>'];
  if(e.e&&e.e!==e.s) m.push(esc(fmtR(e)));
  if(e.time) m.push(T("Time ","ساعت ")+ltr(e.time));
@@ -4453,32 +4488,66 @@ function evRow(e){
  return h+'</div></li>';
 }
 function grid(E){
- var y=st.y,m=st.m,first=iso(y,m,1),lead=wdIdx(first),dim=new Date(Date.UTC(y,m,0)).getUTCDate(),td=todayIso(),h='';
- var wd=FA()?WS_FA:WD_EN;
+ var y=st.y,m=st.m,first=iso(y,m,1),lead=wdIdx(first),dim=new Date(Date.UTC(y,m,0)).getUTCDate(),td=todayIso(),F=FA(),h='';
+ var wd=F?WS_FA:WD_EN;
  h+='<div class="cal-grid" role="grid">';
- wd.forEach(function(w,i){h+='<div class="cal-wd'+(i>=5?' cal-we':'')+'">'+esc(w)+'</div>'});
+ wd.forEach(function(w,i){h+='<div class="cal-wd">'+esc(w)+'</div>'});
  for(var i=0;i<lead;i++) h+='<div class="cal-cell cal-pad"></div>';
  for(var d=1;d<=dim;d++){
-  var s=iso(y,m,d),L=onDay(E,s),cls='cal-cell'+(s===td?' cal-today':'')+(s===st.sel?' cal-sel':'')+(wdIdx(s)>=5?' cal-we':'')+(L.length?' cal-has':'');
-  var dots='',chips='';
-  var seen={};L.forEach(function(e){if(!seen[e.c]){seen[e.c]=1;dots+='<i class="cal-d cal-'+e.c+'"></i>'}});
-  L.slice(0,2).forEach(function(e){chips+='<span class="cal-chip cal-'+e.c+'">'+esc(short(e))+'</span>'});
-  if(L.length>2) chips+='<span class="cal-more">+'+(L.length-2)+'</span>';
-  h+='<button type="button" class="'+cls+'" data-d="'+s+'" aria-label="'+esc(fmt(s))+'"><span class="cal-n">'+d+'</span><span class="cal-dots">'+dots+'</span><span class="cal-chips">'+chips+'</span></button>';
+  var s=iso(y,m,d),n=dnum(s),L=onDay(E,s),pos=lead+d-1;
+  var uni=L.filter(function(e){return !e.mine}),crs=L.filter(function(e){return e.mine});
+  var band=uni.some(function(e){return e.b>e.a});
+  var cls='cal-cell'+(s===td?' cal-today':'')+(s===st.sel?' cal-sel':'')+(L.length?' cal-has':'');
+  var rowStart=pos%7===0,rowEnd=pos%7===6;
+  if(band){
+   cls+=' cal-band';
+   var bs=uni.filter(function(e){return e.b>e.a&&(e.a===n||rowStart)}).length,be=uni.filter(function(e){return e.b>e.a&&(e.b===n||rowEnd)}).length;
+   var stL=F?be:bs,stR=F?bs:be;
+   cls+=stL?' cal-bl':'';cls+=stR?' cal-br':'';
+  }
+  var uDot=uni.length?(band&&!uni.some(function(e){return e.a===e.b})?'':'<i class="cal-d cal-du"></i>'):'';
+  var cDot=crs.length?'<i class="cal-d cal-dc"></i>':'';
+  var lab='';
+  var cand=uni.filter(function(e){return e.a===n||(e.b>e.a&&e.b===n)}).sort(function(x,y2){return (x.a===n?0:1)-(y2.a===n?0:1)||(x.b>x.a?1:0)-(y2.b>y2.a?1:0)});
+  if(cand.length){lab='<span class="cal-chip cal-du">'+esc(shortU(cand[0],n))+'</span>';var extra=uni.length-1+crs.length;if(extra>0) lab+='<span class="cal-more">+'+extra+'</span>'}
+  h+='<button type="button" class="'+cls+'" data-d="'+s+'" aria-label="'+esc(fmt(s)+(uni.length?(F?'، تقویم دانشگاه':' · university calendar'):'')+(crs.length?(F?'، درس‌ها':' · courses'):''))+'"><span class="cal-n">'+d+'</span><span class="cal-dots">'+uDot+cDot+'</span><span class="cal-chips">'+lab+'</span></button>';
  }
  return h+'</div>';
+}
+function shortU(e,n){
+ var k=e.en,t,F=FA();
+ if(/tuition/.test(k)) t=["Tuition","شهریه"];
+ else if(/registration/i.test(k)) t=["Registration","ثبت‌نام"];
+ else if(/add-drop/.test(k)) t=["Add-drop","حذف و اضافه"];
+ else if(/withdrawal/.test(k)) t=["Withdrawal","انصراف از درس"];
+ else if(/first day/.test(k)) t=["Classes start","شروع کلاس‌ها"];
+ else if(/last day of classes/.test(k)) t=["Classes end","پایان کلاس‌ها"];
+ else if(/end-of-term exams/.test(k)) t=e.a===n?["Finals start","شروع پایان‌ترم"]:(e.b===n?["Finals end","پایان پایان‌ترم"]:["Finals","پایان‌ترم"]);
+ else if(/remedial exam grades/.test(k)) t=["Grades","نمره‌ها"];
+ else if(/remedial/.test(k)&&/apply/.test(k)) t=["Grade objections","اعتراض نمره"];
+ else if(/remedial/.test(k)) t=["Remedial","ترمیمی"];
+ else if(/errors in grades/.test(k)) t=["Grade objections","اعتراض نمره"];
+ else if(/grades due|submit final grades/.test(k)) t=["Grades due","مهلت نمره"];
+ else if(/make-up/.test(k)) t=["Make-up day","روز جبرانی"];
+ else if(/Graduation/.test(k)) t=["Graduation","فارغ‌التحصیلی"];
+ else if(e.c==="hol") t=["Holiday","تعطیل"];
+ else t=["University","دانشگاه"];
+ return F?t[1]:t[0];
 }
 function short(e){var t=T(e.en,e.fa),m=e.en.match(/\b[A-Z]{2,4} \d{4}\b/);if(e.mine&&m) return m[0];var c=CAT[e.c];return T(c[0],c[1])}
 function upcoming(E){
  var t=dnum(todayIso()),fut=E.filter(function(e){return e.b>=t&&!e.done});
  var pins=[];["pay","start"].forEach(function(p){var x=fut.filter(function(e){return e.pin===p})[0];if(x) pins.push(x)});
- var rest=fut.filter(function(e){return pins.indexOf(e)<0&&(e.c!=="hol"||e.a-t<60)}).slice(0,12);
+ var rest=fut.filter(function(e){return pins.indexOf(e)<0});
+ var N=8,shown=st.more?rest:rest.slice(0,N);
  function row(e,pin){var n=e.a-t,ong=n<0,txt=ong?(T("on now · ends ","در جریان · پایان ")+dl(e.b-t)):dl(n);
-  return '<li class="cal-up cal-'+e.c+(pin?' cal-pin':'')+'"><div class="cal-upd"><b>'+(ong?esc(T("now","اکنون")):(n===0?esc(T("today","امروز")):'<bdi dir="ltr">'+n+'</bdi>'))+'</b><small>'+(ong||n===0?'':esc(T(n===1?"day":"days","روز")))+'</small></div><div class="cal-upb">'+(pin?'<span class="cal-pinl">'+esc(pin)+'</span>':'')+'<div class="cal-evt">'+esc(T(e.en,e.fa))+'</div><div class="cal-evm"><span class="cal-tag">'+esc(T(CAT[e.c][0],CAT[e.c][1]))+'</span> · '+esc(fmtR(e))+(e.time?' · '+ltr(e.time):'')+' · '+esc(txt)+'</div>'+(pin&&e.ne?'<div class="cal-note">'+esc(T(e.ne,e.nf))+'</div>':'')+'</div></li>'}
+  return '<li class="cal-up cal-g-'+grp(e)+(pin?' cal-pin':'')+'"><div class="cal-upd"><b>'+(ong?esc(T("now","اکنون")):(n===0?esc(T("today","امروز")):'<bdi dir="ltr">'+n+'</bdi>'))+'</b><small>'+(ong||n===0?'':esc(T(n===1?"day":"days","روز")))+'</small></div><div class="cal-upb">'+(pin?'<span class="cal-pinl">'+esc(pin)+'</span>':'')+'<div class="cal-evt">'+esc(T(e.en,e.fa))+'</div><div class="cal-evm"><span class="cal-tag">'+esc(e.mine?T("Courses","درس‌ها"):T("University calendar","تقویم دانشگاه"))+'</span> · '+esc(fmtR(e))+(e.time?' · '+ltr(e.time):'')+' · '+esc(txt)+'</div>'+(pin&&e.ne?'<div class="cal-note">'+esc(T(e.ne,e.nf))+'</div>':'')+'</div></li>'}
  var h='<h3 class="cal-h3">'+esc(T("Upcoming","پیش رو"))+'</h3><ul class="cal-ups">';
  pins.forEach(function(e){h+=row(e,e.pin==="pay"?T("Next tuition payment","پرداخت شهریه بعدی"):T("Next semester starts","شروع ترم بعدی"))});
- rest.forEach(function(e){h+=row(e,null)});
- return h+'</ul>';
+ shown.forEach(function(e){h+=row(e,null)});
+ h+='</ul>';
+ if(rest.length>N) h+='<button type="button" class="cal-morebtn" data-more="1" aria-expanded="'+(st.more?'true':'false')+'">'+(st.more?esc(T("Show less","نمایش کمتر")):esc(T("Show more","نمایش بیشتر"))+' ('+(rest.length-N)+')')+'</button>';
+ return h;
 }
 function render(){
  var root=document.getElementById("cal-root");if(!root) return;
@@ -4488,7 +4557,7 @@ function render(){
  var h='<section class="cal-wrap"><div class="cal-head"><div><div class="cal-kick">'+esc(T("Calendar","تقویم"))+'</div><h2 class="cal-title">'+esc(F?(MON_FA[st.m-1]+" "+st.y):(MON_EN[st.m-1]+" "+st.y))+'</h2></div>';
  h+='<div class="cal-nav"><button type="button" class="cal-btn" data-nav="-1" aria-label="'+esc(T("Previous month","ماه قبل"))+'">'+(F?"›":"‹")+'</button><button type="button" class="cal-btn cal-tbtn" data-nav="0">'+esc(T("Today","امروز"))+'</button><button type="button" class="cal-btn" data-nav="1" aria-label="'+esc(T("Next month","ماه بعد"))+'">'+(F?"‹":"›")+'</button></div></div>';
  h+='<details class="cal-legend"><summary>'+esc(T("Colour legend","راهنمای رنگ‌ها"))+'</summary><ul>';
- Object.keys(CAT).forEach(function(k){h+='<li class="cal-'+k+'"><i class="cal-d cal-'+k+'"></i>'+esc(T(CAT[k][0],CAT[k][1]))+'</li>'});
+ h+='<li><i class="cal-d cal-du"></i>'+esc(T("University calendar","تقویم دانشگاه"))+'</li><li><i class="cal-d cal-dc"></i>'+esc(T("Courses","درس‌ها"))+'</li>';
  h+='</ul></details>';
  h+=grid(E);
  var L=onDay(E,st.sel);
@@ -4502,6 +4571,7 @@ function render(){
 document.addEventListener("click",function(ev){
  var root=document.getElementById("cal-root");if(!root||!root.contains(ev.target)) return;
  var b=ev.target.closest("[data-nav]"),c=ev.target.closest("[data-d]");
+ if(ev.target.closest("[data-more]")){st.more=!st.more;render();return}
  if(b){var n=+b.getAttribute("data-nav");if(n===0){init()}else{st.m+=n;if(st.m<1){st.m=12;st.y--}if(st.m>12){st.m=1;st.y++}}render();return}
  if(c){st.sel=c.getAttribute("data-d");render();var dy=root.querySelector(".cal-day");if(dy&&window.innerWidth<700&&dy.scrollIntoView) dy.scrollIntoView({block:"nearest",behavior:"smooth"})}
 });
