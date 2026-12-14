@@ -728,6 +728,7 @@ html[lang=fa] #view-finals .fin-carry .fin-topic{box-shadow:inset -3px 0 0 var(-
  <button type="button" class="vtab" role="tab" id="tab-plan" aria-controls="view-plan" aria-selected="false" hidden>Daily plan</button>
  <button type="button" class="vtab" role="tab" id="tab-outlook" aria-controls="view-outlook" aria-selected="false" hidden>Two-week outlook</button>
  <button type="button" class="vtab" role="tab" id="tab-exams" aria-controls="view-exams" aria-selected="false">Exams</button>
+  <button type="button" class="vtab" role="tab" id="tab-calendar" aria-controls="view-calendar" aria-selected="false">Calendar</button>
   <button type="button" class="vtab" role="tab" id="tab-gpa" aria-controls="view-gpa" aria-selected="false">GPA roadmap</button>
  <button type="button" class="vtab" role="tab" id="tab-stats" aria-controls="view-stats" aria-selected="false">Stats</button>
 </nav>
@@ -2042,6 +2043,7 @@ if(document.getElementById("view-finals") && !document.getElementById("view-fina
 </script>
 <main class="wrap" id="view-project" role="tabpanel" hidden><div id="pj-root" class="gta"></div></main>
 <main class="wrap" id="view-stats" role="tabpanel" hidden><div id="gta-root" class="gta"></div></main>
+<main class="wrap" id="view-calendar" role="tabpanel" hidden><div id="cal-root" class="gta"></div></main>
 <style>
 /* GTA VI pause-menu style Stats tab. Scoped to #view-stats / .gta-*. Self-contained, no external assets. */
 #view-stats{padding-bottom:72px}
@@ -3510,16 +3512,16 @@ window.__plan={reload:function(){var st={};try{st=JSON.parse(ls(KEY)||"{}")||{}}
 (function(){
 "use strict";
 var UI={
- en:{plan:"Daily plan",outlook:"Outlook",exams:"Exams",finals:"Finals plan",project:"Project",gpa:"GPA roadmap",stats:"Stats",hCal:"Calendar: Fri 11 Dec 2026 – Tue 12 Jan 2027",pCal:"Pick a day to see its topics. Project only Fri 11 – Sun 13 Dec; the study plan starts Mon 14 Dec. Topics, not hours.",hDay:"Tasks for the selected day",pDay:"Tick a task when you finish it. Under each task, \u201cTest yourself\u201d opens a short quiz on exactly that block."},
- fa:{plan:"برنامهٔ روزانه",outlook:"دورنما",exams:"امتحان‌ها",finals:"برنامه پایان‌ترم",project:"پروژه",gpa:"نقشه معدل",stats:"آمار",hCal:"تقویم: جمعه 11 دسامبر 2026 تا سه‌شنبه 12 ژانویه 2027",pCal:"یک روز را انتخاب کن تا مباحثش را ببینی. جمعه 11 تا یکشنبه 13 دسامبر فقط پروژه؛ برنامه مطالعه از دوشنبه 14 دسامبر شروع می‌شود. بر اساس مبحث، نه ساعت.",hDay:"کارهای روز انتخاب‌شده",pDay:"هر کاری را که تمام کردی تیک بزن. زیر هر کار، «خودت را بسنج» یک کوییز کوتاه دربارهٔ همان بخش باز می‌کند."}
+ en:{calendar:"Calendar",plan:"Daily plan",outlook:"Outlook",exams:"Exams",finals:"Finals plan",project:"Project",gpa:"GPA roadmap",stats:"Stats",hCal:"Calendar: Fri 11 Dec 2026 – Tue 12 Jan 2027",pCal:"Pick a day to see its topics. Project only Fri 11 – Sun 13 Dec; the study plan starts Mon 14 Dec. Topics, not hours.",hDay:"Tasks for the selected day",pDay:"Tick a task when you finish it. Under each task, \u201cTest yourself\u201d opens a short quiz on exactly that block."},
+ fa:{calendar:"تقویم",plan:"برنامهٔ روزانه",outlook:"دورنما",exams:"امتحان‌ها",finals:"برنامه پایان‌ترم",project:"پروژه",gpa:"نقشه معدل",stats:"آمار",hCal:"تقویم: جمعه 11 دسامبر 2026 تا سه‌شنبه 12 ژانویه 2027",pCal:"یک روز را انتخاب کن تا مباحثش را ببینی. جمعه 11 تا یکشنبه 13 دسامبر فقط پروژه؛ برنامه مطالعه از دوشنبه 14 دسامبر شروع می‌شود. بر اساس مبحث، نه ساعت.",hDay:"کارهای روز انتخاب‌شده",pDay:"هر کاری را که تمام کردی تیک بزن. زیر هر کار، «خودت را بسنج» یک کوییز کوتاه دربارهٔ همان بخش باز می‌کند."}
 };
-var VIEWS=["plan","outlook","exams","finals","project","gpa","stats"],cur="finals";
+var VIEWS=["plan","outlook","exams","calendar","finals","project","gpa","stats"],cur="finals";
 function lang(){var d=window.__plan&&window.__plan.data?window.__plan.data():null;return d&&d.lang==="fa"?"fa":"en"}
 function $(id){return document.getElementById(id)}
 function labels(){var u=UI[lang()];var L=lang();Array.prototype.forEach.call(document.querySelectorAll("#view-gpa .gpa"),function(s){s.hidden=s.getAttribute("data-lang")!==L});
  VIEWS.forEach(function(v){var b=$("tab-"+v);if(b){b.textContent=u[v];b.classList.toggle("fa",lang()==="fa")}});
  var set=function(id,t){var e=$(id);if(e)e.textContent=t};set("h-cal",u.hCal);set("p-cal",u.pCal);set("h-day",u.hDay);set("p-day",u.pDay)}
-function paint(){if(cur==="outlook"&&window.__outlook)window.__outlook();if(cur==="exams"&&window.__ex)window.__ex.render();if(cur==="finals"&&window.__finals)window.__finals();if(cur==="stats"&&window.__stats)window.__stats();if(cur==="project"&&window.__project)window.__project()}
+function paint(){if(cur==="outlook"&&window.__outlook)window.__outlook();if(cur==="exams"&&window.__ex)window.__ex.render();if(cur==="finals"&&window.__finals)window.__finals();if(cur==="stats"&&window.__stats)window.__stats();if(cur==="project"&&window.__project)window.__project();if(cur==="calendar"&&window.__calendar)window.__calendar()}
 function show(v,noHash){cur=v;
  VIEWS.forEach(function(x){var m=$("view-"+x),b=$("tab-"+x);if(m)m.hidden=x!==v;if(b)b.setAttribute("aria-selected",x===v?"true":"false")});
  if(!noHash){try{history.replaceState(null,"",v==="finals"?location.pathname+location.search:"#"+v)}catch(e){}}
@@ -4265,6 +4267,246 @@ document.addEventListener("click",function(e){
  function closeLinks(){var d=document.getElementById("links-details")||document.querySelector("#links details");if(d) d.open=false}
  closeLinks();
  window.addEventListener("pageshow",closeLinks);
+})();
+</script>
+<style id="cal-tab-style">
+#view-calendar{padding-bottom:72px}
+#cal-root .cal-wrap{max-width:980px;margin:18px auto 0;padding:18px 18px 22px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden}
+#cal-root .cal-wrap::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#ff2d95,#ff5fa8,#ffb13d)}
+#cal-root .cal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+#cal-root .cal-kick{font-family:var(--gta-h);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;color:#ffb13d}
+html[lang=fa] #cal-root .cal-kick{font-family:var(--gta-fa);letter-spacing:0;font-weight:800}
+#cal-root .cal-title{margin:0;font-family:var(--gta-h);text-transform:uppercase;letter-spacing:.04em;font-size:2rem;line-height:1.1;background:linear-gradient(90deg,#ff5fa8,#ffb13d);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[lang=fa] #cal-root .cal-title{font-family:var(--gta-fa);font-weight:900;letter-spacing:0;text-transform:none}
+#cal-root .cal-nav{display:flex;gap:6px}
+#cal-root .cal-btn{font:inherit;font-weight:700;min-width:44px;height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:1.05rem}
+#cal-root .cal-btn:hover{border-color:#ff5fa8}
+#cal-root .cal-tbtn{background:linear-gradient(90deg,rgba(255,45,149,.35),rgba(255,177,61,.3));font-size:.9rem}
+#cal-root .cal-legend{margin:4px 0 10px;font-size:.85rem;color:#c4b8e3}
+#cal-root .cal-legend summary{cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+#cal-root .cal-legend ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+#cal-root .cal-legend li{display:flex;align-items:center;gap:6px}
+#cal-root .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#cal-root .cal-wd{text-align:center;font-size:.72rem;font-weight:700;color:#c4b8e3;padding:2px 0;text-transform:uppercase;letter-spacing:.05em}
+#cal-root .cal-wd.cal-we{color:#ff9ccc}
+#cal-root .cal-cell{font:inherit;color:#efe9ff;min-height:78px;padding:5px 5px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);display:flex;flex-direction:column;align-items:stretch;gap:3px;cursor:pointer;text-align:start;overflow:hidden;min-width:0}
+#cal-root .cal-cell.cal-pad{background:transparent;border-color:transparent;cursor:default}
+#cal-root .cal-cell.cal-we:not(.cal-pad){background:rgba(255,95,168,.04)}
+#cal-root .cal-cell:hover:not(.cal-pad){border-color:rgba(255,95,168,.5)}
+#cal-root .cal-n{font-weight:800;font-size:.95rem;line-height:1}
+#cal-root .cal-today{border-color:#ffb13d;box-shadow:0 0 0 1px #ffb13d inset,0 0 14px rgba(255,177,61,.35)}
+#cal-root .cal-today .cal-n{color:#ffb13d}
+#cal-root .cal-sel{border-width:2px;border-color:#ff2d95;background:rgba(255,45,149,.12)}
+#cal-root .cal-dots{display:flex;gap:3px;flex-wrap:wrap;min-height:7px}
+#cal-root .cal-d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cc)}
+#cal-root .cal-chips{display:flex;flex-direction:column;gap:2px;min-width:0}
+#cal-root .cal-chip{font-size:.66rem;font-weight:700;line-height:1.25;padding:1px 5px;border-radius:5px;background:color-mix(in srgb,var(--cc) 22%,transparent);color:var(--cc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cal-root .cal-more{font-size:.64rem;color:#c4b8e3}
+#cal-root .cal-exam{--cc:#ffd400}#cal-root .cal-pay{--cc:#4ff0a0}#cal-root .cal-reg{--cc:#5ee6ff}#cal-root .cal-hol{--cc:#ff5fa8}#cal-root .cal-dl{--cc:#ff8a65}#cal-root .cal-sem{--cc:#bba2ff}
+#cal-root .cal-h3{margin:18px 0 8px;font-size:1.05rem;color:#fff;font-weight:800}
+#cal-root .cal-evs,#cal-root .cal-ups{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#cal-root .cal-ev,#cal-root .cal-up{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-inline-start:4px solid var(--cc)}
+#cal-root .cal-ev .cal-dot{width:10px;height:10px;border-radius:50%;background:var(--cc);margin-top:7px;flex:0 0 auto}
+#cal-root .cal-evb,#cal-root .cal-upb{min-width:0;flex:1}
+#cal-root .cal-evt{font-weight:700;color:#fff;line-height:1.4}
+#cal-root .cal-evm{font-size:.82rem;color:#c4b8e3;margin-top:2px}
+#cal-root .cal-tag{color:var(--cc);font-weight:700}
+#cal-root .cal-note{font-size:.8rem;color:#ffe3a3;margin-top:4px}
+#cal-root .cal-src{margin-top:5px;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem}
+#cal-root .cal-src a,#cal-root .cal-foot a{color:#5ee6ff;text-decoration:none}
+#cal-root .cal-done{opacity:.55}
+#cal-root .cal-empty{color:#c4b8e3;margin:0}
+#cal-root .cal-upd{flex:0 0 62px;text-align:center;border-radius:10px;padding:6px 2px;background:color-mix(in srgb,var(--cc) 16%,transparent)}
+#cal-root .cal-upd b{display:block;font-family:var(--gta-h);font-size:1.45rem;line-height:1.05;color:var(--cc)}
+html[lang=fa] #cal-root .cal-upd b{font-family:var(--gta-fa);font-size:1.15rem}
+#cal-root .cal-upd small{font-size:.7rem;color:#c4b8e3}
+#cal-root .cal-pin{background:linear-gradient(90deg,rgba(255,45,149,.14),rgba(255,177,61,.08));border-color:rgba(255,177,61,.35)}
+#cal-root .cal-pinl{display:inline-block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#ffb13d;margin-bottom:2px}
+html[lang=fa] #cal-root .cal-pinl{letter-spacing:0}
+#cal-root .cal-foot{margin:16px 0 0;font-size:.78rem;color:#9d90c2}
+#cal-root[dir=rtl]{font-family:var(--gta-fa)}
+@media (max-width:640px){
+ #cal-root .cal-wrap{padding:14px 8px 18px;border-radius:14px;margin-top:12px}
+ #cal-root .cal-title{font-size:1.55rem}
+ #cal-root .cal-grid{gap:3px}
+ #cal-root .cal-cell{min-height:50px;padding:4px 3px;align-items:center}
+ #cal-root .cal-chips{display:none}
+ #cal-root .cal-dots{justify-content:center}
+ #cal-root .cal-d{width:6px;height:6px}
+ #cal-root .cal-wd{font-size:.64rem;letter-spacing:0}
+ #cal-root .cal-btn{height:38px;min-width:40px;padding:0 11px}
+}
+</style>
+<script id="cal-tab-script">
+/* Calendar tab (14 Dec 2026). Read-only: official Yaşar 2026-2027 academic calendar + the site's own exam / deadline list (window.__topbar.events). No storage writes, no network. */
+(function(){
+"use strict";
+var SRC_EN="https://oim.yasar.edu.tr/en/wp-content/uploads/2026/10/2026-2027-Academic-Calendar-EN.pdf";
+var SRC_TR="https://oim.yasar.edu.tr/wp-content/uploads/2026/04/2026-2027-Akademik-Takvim.pdf";
+var SRC_SUM="https://oim.yasar.edu.tr/yaz-okulu";
+var OFF=[SRC_EN,SRC_TR];
+var TUI_EN="You have a 50% scholarship: about $2,000 per regular semester after it. Exact amount: see your OBS / Student Affairs invoice.";
+var TUI_FA="بورس 50 درصد داری: بعد از بورس حدود 2,000 دلار برای هر ترم عادی. مبلغ دقیق: صورت‌حساب OBS / امور دانشجویی.";
+/* Official events, Associate / Undergraduate column only (preparatory and graduate rows left out). */
+var OFFICIAL=[
+ {s:"2026-12-25",c:"sem",en:"Fall 2026: last day of classes",fa:"پاییز 2026: آخرین روز کلاس‌ها",src:OFF},
+ {s:"2026-12-26",e:"2026-12-30",c:"exam",en:"Fall end-of-term exams, part 1",fa:"امتحانات پایان‌ترم پاییز، بخش 1",src:OFF},
+ {s:"2027-01-01",c:"hol",en:"New Year's Day (official holiday)",fa:"سال نو میلادی (تعطیل رسمی)",src:OFF},
+ {s:"2027-01-04",e:"2027-01-12",c:"exam",en:"Fall end-of-term exams, part 2",fa:"امتحانات پایان‌ترم پاییز، بخش 2",src:OFF},
+ {s:"2027-01-13",c:"sem",en:"Fall: deadline for instructors to submit final grades",fa:"پاییز: آخرین مهلت ثبت نمره پایان‌ترم توسط استادها",ne:"Grades should appear on OBS by then; the calendar has no separate announcement date.",nf:"نمره‌ها باید تا آن روز روی OBS بیایند؛ تقویم تاریخ جداگانه‌ای برای اعلام نمره ندارد.",src:OFF},
+ {s:"2027-01-14",e:"2027-01-19",c:"dl",en:"Fall: applications for errors in grades",fa:"پاییز: درخواست بررسی خطای نمره",src:OFF},
+ {s:"2027-01-18",e:"2027-01-29",c:"pay",pin:"pay",en:"Spring 2027 tuition fee payment",fa:"پرداخت شهریه ترم بهار 2027",ne:TUI_EN,nf:TUI_FA,src:OFF},
+ {s:"2027-01-20",c:"dl",en:"Fall: grade-error results; last day to apply for the remedial (two-course) exam",fa:"پاییز: نتیجه خطای نمره؛ آخرین روز درخواست امتحان «دو درس» (ترمیمی)",src:OFF},
+ {s:"2027-01-25",e:"2027-01-26",c:"exam",en:"Fall remedial exam (İki Ders Sınavı)",fa:"امتحان ترمیمی پاییز (İki Ders Sınavı)",src:OFF},
+ {s:"2027-01-26",e:"2027-01-29",c:"reg",en:"Spring 2027 course registration",fa:"ثبت‌نام درس‌های ترم بهار 2027",ne:"Advisor approval is not listed as a separate date in the academic calendar.",nf:"تأیید استاد مشاور در تقویم آموزشی تاریخ جداگانه ندارد.",src:OFF},
+ {s:"2027-01-27",c:"sem",en:"Fall: remedial exam grades due",fa:"پاییز: مهلت ثبت نمره امتحان ترمیمی",src:OFF},
+ {s:"2027-02-01",c:"sem",pin:"start",en:"Spring 2027: first day of classes",fa:"بهار 2027: اولین روز کلاس‌ها",src:OFF},
+ {s:"2027-02-01",e:"2027-02-10",c:"reg",en:"Spring course add-drop",fa:"افزودن و حذف درس ترم بهار",src:OFF},
+ {s:"2027-02-19",c:"reg",en:"Spring: last day for course withdrawal",fa:"بهار: آخرین روز انصراف از درس",src:OFF},
+ {s:"2027-03-08",c:"hol",en:"Eve of Ramadan Feast",fa:"شب عید فطر (arife)",src:OFF},
+ {s:"2027-03-09",e:"2027-03-11",c:"hol",en:"Ramadan Feast (official holiday)",fa:"عید فطر (تعطیل رسمی)",src:OFF},
+ {s:"2027-04-23",c:"hol",en:"National Sovereignty and Children's Day (holiday)",fa:"روز حاکمیت ملی و کودکان (تعطیل)",src:OFF},
+ {s:"2027-05-01",c:"hol",en:"Labour and Solidarity Day (holiday)",fa:"روز کار و همبستگی (تعطیل)",src:OFF},
+ {s:"2027-05-08",c:"sem",en:"Saturday make-up class day (Friday 23 April timetable)",fa:"شنبه جبرانی کلاس (برنامه جمعه 23 آوریل)",src:OFF},
+ {s:"2027-05-14",c:"sem",en:"Spring 2027: last day of classes",fa:"بهار 2027: آخرین روز کلاس‌ها",ne:"Read from a merged cell of the calendar table (same layout as Fall's 25 Dec); confirm on OBS nearer the time.",nf:"از یک خانه ادغام‌شده جدول خوانده شده (مثل 25 دسامبر پاییز)؛ نزدیک تاریخ روی OBS چک کن.",src:OFF},
+ {s:"2027-05-15",c:"hol",en:"Eve of Sacrifice Feast",fa:"شب عید قربان (arife)",src:OFF},
+ {s:"2027-05-16",e:"2027-05-19",c:"hol",en:"Sacrifice Feast (official holiday)",fa:"عید قربان (تعطیل رسمی)",src:OFF},
+ {s:"2027-05-19",c:"hol",en:"Commemoration of Atatürk, Youth and Sports Day",fa:"روز بزرگداشت آتاتورک، جوانان و ورزش",src:OFF},
+ {s:"2027-05-24",e:"2027-06-06",c:"exam",en:"Spring end-of-term exams",fa:"امتحانات پایان‌ترم بهار",src:OFF},
+ {s:"2027-06-07",c:"sem",en:"Spring: deadline for instructors to submit final grades",fa:"بهار: آخرین مهلت ثبت نمره پایان‌ترم",src:OFF},
+ {s:"2027-06-08",e:"2027-06-11",c:"dl",en:"Spring: applications for errors in grades",fa:"بهار: درخواست بررسی خطای نمره",src:OFF},
+ {s:"2027-06-14",c:"dl",en:"Spring: grade-error results; last day to apply for the remedial exam",fa:"بهار: نتیجه خطای نمره؛ آخرین روز درخواست امتحان ترمیمی",src:OFF},
+ {s:"2027-06-14",e:"2027-06-15",c:"reg",en:"Summer school course registration",fa:"ثبت‌نام درس‌های مدرسه تابستانی",ne:"Summer fees are per ECTS and scholarships / discounts do not apply (summer school page). The academic calendar gives no summer payment dates.",nf:"شهریه تابستان بر اساس ECTS است و بورس و تخفیف شامل نمی‌شود (صفحه مدرسه تابستانی). تقویم آموزشی تاریخ پرداخت تابستان ندارد.",src:OFF.concat([SRC_SUM])},
+ {s:"2027-06-17",e:"2027-06-18",c:"exam",en:"Spring remedial exam (İki Ders Sınavı)",fa:"امتحان ترمیمی بهار (İki Ders Sınavı)",src:OFF},
+ {s:"2027-06-20",c:"sem",en:"Spring: remedial exam grades due",fa:"بهار: مهلت ثبت نمره امتحان ترمیمی",src:OFF},
+ {s:"2027-06-21",c:"sem",en:"Summer school: first day of classes",fa:"مدرسه تابستانی: اولین روز کلاس‌ها",src:OFF},
+ {s:"2027-06-30",e:"2027-07-01",c:"sem",en:"Graduation ceremony",fa:"مراسم فارغ‌التحصیلی",src:OFF},
+ {s:"2027-07-15",c:"hol",en:"Democracy and National Unity Day (holiday)",fa:"روز دموکراسی و وحدت ملی (تعطیل)",src:OFF},
+ {s:"2027-07-17",c:"sem",en:"Summer: Saturday make-up class day (Thursday 15 July timetable)",fa:"تابستان: شنبه جبرانی کلاس (برنامه پنجشنبه 15 ژوئیه)",src:OFF},
+ {s:"2027-08-06",c:"sem",en:"Summer school: last day of classes",fa:"مدرسه تابستانی: آخرین روز کلاس‌ها",src:OFF},
+ {s:"2027-08-08",c:"sem",en:"Summer school grades due",fa:"مهلت ثبت نمره مدرسه تابستانی",src:OFF},
+ {s:"2027-08-09",e:"2027-08-12",c:"dl",en:"Summer: applications for errors in grades",fa:"تابستان: درخواست بررسی خطای نمره",src:OFF},
+ {s:"2027-08-13",c:"dl",en:"Summer: grade-error results; last day to apply for the remedial exam",fa:"تابستان: نتیجه خطای نمره؛ آخرین روز درخواست امتحان ترمیمی",src:OFF},
+ {s:"2027-08-16",e:"2027-08-17",c:"exam",en:"Summer remedial exam",fa:"امتحان ترمیمی تابستان",src:OFF},
+ {s:"2027-08-18",c:"sem",en:"Summer remedial exam grades due",fa:"مهلت ثبت نمره امتحان ترمیمی تابستان",src:OFF},
+ {s:"2027-08-30",c:"hol",en:"Victory Day (holiday)",fa:"روز پیروزی (تعطیل)",src:OFF}
+];
+var CE="https://ce.yasar.edu.tr/en/",MD="https://online.yasar.edu.tr/course/view.php?id=",OMER="http://omercetin.com.tr/~courses/comp2233/";
+function srcFor(t){
+ if(/COMP 2233/.test(t)&&/Final/.test(t)) return [OMER,CE];
+ if(/SE 2228|EEE 2274|MATH 2260/.test(t)&&/Final Exam/.test(t)) return [CE];
+ if(/HIST 1120/.test(t)) return ["https://online.yasar.edu.tr/"];
+ if(/UFND 2420/.test(t)) return [MD+"275"];
+ if(/EEE 2274/.test(t)) return [MD+"715"];
+ if(/SE 2228/.test(t)) return [MD+"746"];
+ if(/MATH 2260/.test(t)) return [MD+"287"];
+ if(/COMP 2233|Project|project/.test(t)) return [MD+"735"];
+ return [];
+}
+var CAT={exam:["Exam","امتحان"],pay:["Payment","پرداخت"],reg:["Registration","ثبت‌نام"],hol:["Holiday","تعطیلی"],dl:["Deadline","مهلت"],sem:["Semester","ترم"]};
+var MON_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MON_FA=["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"];
+var WD_EN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],WD_FA=["دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه","یکشنبه"],WS_FA=["د","س","چ","پ","ج","ش","ی"];
+function FA(){return document.documentElement.lang==="fa"}
+function T(e,f){return FA()?f:e}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pad(n){return (n<10?"0":"")+n}
+function iso(y,m,d){return y+"-"+pad(m)+"-"+pad(d)}
+function todayIso(){var d=new Date(Date.now()+3*3600e3);return iso(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
+function dnum(s){var p=s.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2])/864e5}
+function dIso(n){var d=new Date(n*864e5);return iso(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
+function wdIdx(s){return (new Date(dnum(s)*864e5).getUTCDay()+6)%7}
+function fmt(s){var p=s.split("-"),w=wdIdx(s);return FA()?(WD_FA[w]+" "+(+p[2])+" "+MON_FA[+p[1]-1]+" "+p[0]):(WD_EN[w]+" "+(+p[2])+" "+MON_EN[+p[1]-1].slice(0,3)+" "+p[0])}
+function fmtR(ev){return ev.e&&ev.e!==ev.s?fmt(ev.s)+(FA()?" تا ":" – ")+fmt(ev.e):fmt(ev.s)}
+/* Ali's own dated items come from the countdown data the top cards use, so the calendar stays in sync with it. */
+function personal(){
+ var L=(window.__topbar&&window.__topbar.events)||[],out=[];
+ L.forEach(function(x){
+  if(!x||!x.t||x.kind==="finals") return;
+  var c=x.kind==="exam"?"exam":"dl",s=iso(x.t.y,x.t.m,x.t.d);
+  if(x.kind==="quiz") c="exam";
+  var o={s:s,c:c,en:x.en,fa:x.fa,mine:true,src:srcFor(x.en),done:!!x.done};
+  if(x.hasTime) o.time=pad(x.t.h)+":"+pad(x.t.min);
+  var rm=(x.en.match(/\bM\d{3}\b/g)||[]);if(rm.length) o.room=rm.join(", ");
+  if(/MATH 2260 Final/.test(x.en)){o.ne="Covers Chapters 5, 6, 7 only.";o.nf="فقط فصل‌های 5، 6 و 7.";}
+  out.push(o);
+ });
+ return out;
+}
+function all(){return OFFICIAL.concat(personal()).map(function(e){e.a=dnum(e.s);e.b=dnum(e.e||e.s);return e}).sort(function(x,y){return x.a-y.a||((y.mine?1:0)-(x.mine?1:0))||(x.time||"").localeCompare(y.time||"")})}
+function onDay(E,s){var n=dnum(s);return E.filter(function(e){return e.a<=n&&n<=e.b})}
+function daysLeft(n){var t=dnum(todayIso());return n-t}
+function dl(n){if(n===0) return T("today","امروز");if(n===1) return T("tomorrow","فردا");return FA()?(n+" روز دیگر"):("in "+n+" days")}
+function ltr(s){return '<bdi dir="ltr">'+esc(s)+'</bdi>'}
+var st={y:0,m:0,sel:null};
+function init(){var t=todayIso().split("-");st.y=+t[0];st.m=+t[1];st.sel=todayIso()}
+function evRow(e){
+ var c=CAT[e.c],h='<li class="cal-ev cal-'+e.c+(e.done?' cal-done':'')+'"><span class="cal-dot"></span><div class="cal-evb"><div class="cal-evt">'+esc(T(e.en,e.fa))+'</div><div class="cal-evm">';
+ var m=['<span class="cal-tag">'+esc(T(c[0],c[1]))+'</span>'];
+ if(e.e&&e.e!==e.s) m.push(esc(fmtR(e)));
+ if(e.time) m.push(T("Time ","ساعت ")+ltr(e.time));
+ if(e.room) m.push(T("Room ","کلاس ")+ltr(e.room));
+ if(e.mine) m.push(esc(T("your course","درس خودت")));
+ h+=m.join(' · ')+'</div>';
+ if(e.ne) h+='<div class="cal-note">'+esc(T(e.ne,e.nf))+'</div>';
+ if(e.src&&e.src.length) h+='<div class="cal-src">'+e.src.map(function(u,i){var lab=u===SRC_EN?T("Official calendar (EN PDF)","تقویم رسمی (PDF انگلیسی)"):u===SRC_TR?T("Official calendar (TR PDF)","تقویم رسمی (PDF ترکی)"):u===SRC_SUM?T("Summer school page","صفحه مدرسه تابستانی"):u===CE?T("CE final schedule","برنامه امتحانی دپارتمان"):u===OMER?T("Instructor's course site","سایت درس استاد"):T("Moodle course","درس در Moodle");return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(lab)+' ↗</a>'}).join(' ')+'</div>';
+ return h+'</div></li>';
+}
+function grid(E){
+ var y=st.y,m=st.m,first=iso(y,m,1),lead=wdIdx(first),dim=new Date(Date.UTC(y,m,0)).getUTCDate(),td=todayIso(),h='';
+ var wd=FA()?WS_FA:WD_EN;
+ h+='<div class="cal-grid" role="grid">';
+ wd.forEach(function(w,i){h+='<div class="cal-wd'+(i>=5?' cal-we':'')+'">'+esc(w)+'</div>'});
+ for(var i=0;i<lead;i++) h+='<div class="cal-cell cal-pad"></div>';
+ for(var d=1;d<=dim;d++){
+  var s=iso(y,m,d),L=onDay(E,s),cls='cal-cell'+(s===td?' cal-today':'')+(s===st.sel?' cal-sel':'')+(wdIdx(s)>=5?' cal-we':'')+(L.length?' cal-has':'');
+  var dots='',chips='';
+  var seen={};L.forEach(function(e){if(!seen[e.c]){seen[e.c]=1;dots+='<i class="cal-d cal-'+e.c+'"></i>'}});
+  L.slice(0,2).forEach(function(e){chips+='<span class="cal-chip cal-'+e.c+'">'+esc(short(e))+'</span>'});
+  if(L.length>2) chips+='<span class="cal-more">+'+(L.length-2)+'</span>';
+  h+='<button type="button" class="'+cls+'" data-d="'+s+'" aria-label="'+esc(fmt(s))+'"><span class="cal-n">'+d+'</span><span class="cal-dots">'+dots+'</span><span class="cal-chips">'+chips+'</span></button>';
+ }
+ return h+'</div>';
+}
+function short(e){var t=T(e.en,e.fa),m=e.en.match(/\b[A-Z]{2,4} \d{4}\b/);if(e.mine&&m) return m[0];var c=CAT[e.c];return T(c[0],c[1])}
+function upcoming(E){
+ var t=dnum(todayIso()),fut=E.filter(function(e){return e.b>=t&&!e.done});
+ var pins=[];["pay","start"].forEach(function(p){var x=fut.filter(function(e){return e.pin===p})[0];if(x) pins.push(x)});
+ var rest=fut.filter(function(e){return pins.indexOf(e)<0&&(e.c!=="hol"||e.a-t<60)}).slice(0,12);
+ function row(e,pin){var n=e.a-t,ong=n<0,txt=ong?(T("on now · ends ","در جریان · پایان ")+dl(e.b-t)):dl(n);
+  return '<li class="cal-up cal-'+e.c+(pin?' cal-pin':'')+'"><div class="cal-upd"><b>'+(ong?esc(T("now","اکنون")):(n===0?esc(T("today","امروز")):'<bdi dir="ltr">'+n+'</bdi>'))+'</b><small>'+(ong||n===0?'':esc(T(n===1?"day":"days","روز")))+'</small></div><div class="cal-upb">'+(pin?'<span class="cal-pinl">'+esc(pin)+'</span>':'')+'<div class="cal-evt">'+esc(T(e.en,e.fa))+'</div><div class="cal-evm"><span class="cal-tag">'+esc(T(CAT[e.c][0],CAT[e.c][1]))+'</span> · '+esc(fmtR(e))+(e.time?' · '+ltr(e.time):'')+' · '+esc(txt)+'</div>'+(pin&&e.ne?'<div class="cal-note">'+esc(T(e.ne,e.nf))+'</div>':'')+'</div></li>'}
+ var h='<h3 class="cal-h3">'+esc(T("Upcoming","پیش رو"))+'</h3><ul class="cal-ups">';
+ pins.forEach(function(e){h+=row(e,e.pin==="pay"?T("Next tuition payment","پرداخت شهریه بعدی"):T("Next semester starts","شروع ترم بعدی"))});
+ rest.forEach(function(e){h+=row(e,null)});
+ return h+'</ul>';
+}
+function render(){
+ var root=document.getElementById("cal-root");if(!root) return;
+ if(!st.y) init();
+ var E=all(),F=FA();
+ root.setAttribute("dir",F?"rtl":"ltr");root.setAttribute("lang",F?"fa":"en");
+ var h='<section class="cal-wrap"><div class="cal-head"><div><div class="cal-kick">'+esc(T("Calendar","تقویم"))+'</div><h2 class="cal-title">'+esc(F?(MON_FA[st.m-1]+" "+st.y):(MON_EN[st.m-1]+" "+st.y))+'</h2></div>';
+ h+='<div class="cal-nav"><button type="button" class="cal-btn" data-nav="-1" aria-label="'+esc(T("Previous month","ماه قبل"))+'">'+(F?"›":"‹")+'</button><button type="button" class="cal-btn cal-tbtn" data-nav="0">'+esc(T("Today","امروز"))+'</button><button type="button" class="cal-btn" data-nav="1" aria-label="'+esc(T("Next month","ماه بعد"))+'">'+(F?"‹":"›")+'</button></div></div>';
+ h+='<details class="cal-legend"><summary>'+esc(T("Colour legend","راهنمای رنگ‌ها"))+'</summary><ul>';
+ Object.keys(CAT).forEach(function(k){h+='<li class="cal-'+k+'"><i class="cal-d cal-'+k+'"></i>'+esc(T(CAT[k][0],CAT[k][1]))+'</li>'});
+ h+='</ul></details>';
+ h+=grid(E);
+ var L=onDay(E,st.sel);
+ h+='<div class="cal-day"><h3 class="cal-h3">'+esc(fmt(st.sel))+(st.sel===todayIso()?' · '+esc(T("today","امروز")):'')+'</h3>'+(L.length?'<ul class="cal-evs">'+L.map(evRow).join('')+'</ul>':'<p class="cal-empty">'+esc(T("Nothing on this day.","برای این روز چیزی نیست."))+'</p>')+'</div>';
+ h+=upcoming(E);
+ h+='<p class="cal-foot">'+esc(T("Dates: Yaşar University 2026-2027 Academic Calendar (Associate / Undergraduate column) and your own exams and deadlines from this site. The calendar lists no midterm week and no separate grade-announcement or advisor-approval dates.","تاریخ‌ها: تقویم آموزشی 2026-2027 دانشگاه یاشار (ستون کارشناسی) و امتحان‌ها و مهلت‌های خودت از همین سایت. تقویم هفته میان‌ترم، تاریخ جداگانه اعلام نمره و تأیید استاد مشاور ندارد."))+' <a href="'+SRC_EN+'" target="_blank" rel="noopener">EN PDF ↗</a> <a href="'+SRC_TR+'" target="_blank" rel="noopener">TR PDF ↗</a></p></section>';
+ var open=root.querySelector(".cal-legend")&&root.querySelector(".cal-legend").open;
+ root.innerHTML=h;
+ if(open) root.querySelector(".cal-legend").open=true;
+}
+document.addEventListener("click",function(ev){
+ var root=document.getElementById("cal-root");if(!root||!root.contains(ev.target)) return;
+ var b=ev.target.closest("[data-nav]"),c=ev.target.closest("[data-d]");
+ if(b){var n=+b.getAttribute("data-nav");if(n===0){init()}else{st.m+=n;if(st.m<1){st.m=12;st.y--}if(st.m>12){st.m=1;st.y++}}render();return}
+ if(c){st.sel=c.getAttribute("data-d");render();var dy=root.querySelector(".cal-day");if(dy&&window.innerWidth<700&&dy.scrollIntoView) dy.scrollIntoView({block:"nearest",behavior:"smooth"})}
+});
+window.__calendar=render;
+if(window.MutationObserver) new MutationObserver(function(){var v=document.getElementById("view-calendar");if(v&&!v.hidden) render()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 </script>
 </body>
