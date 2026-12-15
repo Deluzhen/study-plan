@@ -775,6 +775,7 @@ html[lang=fa] #view-finals .fin-carry .fin-topic{box-shadow:inset -3px 0 0 var(-
 <div class="gtile"><div class="gk">Quiz 2 (4%)</div><div class="gv"><span class="ex-ltr" dir="ltr">80</span></div><div class="gs">Moodle, 4 Nov 2026</div></div>
 <div class="gtile gtile-missed"><div class="gk">Quiz 3 (4%)</div><div class="gv"><span class="ex-ltr" dir="ltr">0</span></div><div class="gmiss-tag">missed</div></div>
 <div class="gtile gtile-missed"><div class="gk">Quiz 4 (4%)</div><div class="gv"><span class="ex-ltr" dir="ltr">0</span></div><div class="gmiss-tag">missed</div></div>
+<div class="gtile"><div class="gk">Make-up quiz (Hash Tables)</div><div class="gv empty"><span class="ex-ltr" dir="ltr">—</span></div><div class="gs">next week, date TBA · replaces your lowest quiz grade · announced 15 Dec 2026</div></div>
 <div class="gtile"><div class="gk">Homework / project 14%</div><div class="gv empty"><span class="ex-ltr" dir="ltr">—</span></div><div class="gs">submitted 13 Dec, not graded yet</div></div>
 <div class="gtile gtile-final"><div class="gk">Final 40%</div>
 <div class="gv-line"><span class="ex-ltr" dir="ltr">Pass (D 50): 52 if project 100 · 59 if 80 · 66 if 60</span></div>
@@ -3913,7 +3914,7 @@ function paint(){
  document.getElementById("card-hw").innerHTML=card(o);
  /* 3 quizzes */
  i=nextOf(QUIZ,n);
- if(i<0) o={kicker:T("Upcoming quizzes","کوییزهای پیش رو"),val:T("None announced","فعلاً اعلام نشده"),date:""};
+ if(i<0) o={kicker:T("Upcoming quizzes","کوییزهای پیش رو"),title:T("COMP 2233 make-up quiz: Hash Tables (replaces your lowest quiz grade)","کوییز جبرانی COMP 2233: Hash Tables (جای پایین‌ترین نمره کوییز)"),val:T("Next week","هفته آینده"),date:T("date and time TBA","روز و ساعت هنوز اعلام نشده")};
  else{var q=QUIZ[i],dd=calDays(n,q.t);
   o={kicker:T("Next quiz","کوییز بعدی"),title:T(q.en,q.fa),val:V(dd===0?daysTxt(0):(F?dd+" روز دیگر":"in "+daysTxt(dd))),
      date:V(dateTxt(q.t,q.hasTime))+(q.hasTime?"":" · "+T("time TBA","ساعت اعلام نشده")),
